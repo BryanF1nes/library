@@ -14,7 +14,7 @@ function Book(title, author, pages, read) {
 };
 
 function checkTitleLength(word) {
-	let MAX_LENGTH = 12;
+	let MAX_LENGTH = 24;
 	if (word.length > MAX_LENGTH) {
 		return word.substring(0, MAX_LENGTH - 3) + '...';
 	} else {

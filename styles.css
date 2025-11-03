@@ -1,27 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 * {
-	margin: 0;
+	margin: 0 auto;
 	padding: 0;
 	box-sizing: border-box;
 	font-family: 'Roboto', sans-serif;
 }
 
 body {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-direction: column;
 	height: 100vh;
 	width: 100vw;
 }
 
+nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-bottom: 1px solid black;
+	padding: 12px;
+}
+
+nav button {
+	padding: 12px 32px;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 16px;
+	background-color: #2f27ce;
+	color: white;
+	border: 1px solid #f4f4f4;
+}
+
+nav button:hover {
+	background-color: #433bff;
+}
+
 h1 {
-	margin-bottom: 32px;
+	margin: 32px auto 32px auto;
+	text-align: center;
 }
 
 .container {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+}
+
+.modal {
+	position: relative;
+	padding: 52px;
+	border-radius: 24px;
+	border: 1px solid #e0e0e0;
+	background-color: white;
+	width: 500px;
+}
+
+.modal .close {
+	padding: 8px 15px;
+	border-radius: 50%;
+	font-size: 18px;
+	position: absolute;
+	top: 40px;
+	right: 50px;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	cursor: pointer;
+	color: white;
+	background-color: #2f27ce;
+}
+
+.modal .close:hover {
+	background-color: #433bff;
+	color: white;
+}
+
+.screen-container {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100vh;
+	width: 100vw;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(5px);
+}
+
+.form-container {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+label {
+	margin: 0;
 }
 
 form {
@@ -32,15 +103,20 @@ form {
 	gap: 16px;
 }
 
-button {
-	padding: 16px;
+form button {
 	width: 100%;
-	border-radius: 8px;
 	border: none;
+	padding: 12px 32px;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 16px;
+	background-color: #2f27ce;
+	color: white;
+	border: 1px solid #f4f4f4;
 }
 
-button:hover {
-	background-color: #ff3ff3;
+form button:hover {
+	background-color: #433bff;
 	cursor: pointer;
 }
 
@@ -48,9 +124,60 @@ input {
 	padding: 8px 12px;
 	font-size: 16px;
 	border-radius: 8px;
-	border: none;
+	border: 1px solid black;
 }
 
 input:focus {
-	outline: 2px solid #ff3ff3;
+	outline: 2px solid #2f27ce;
+}
+
+table {
+	table-layout: fixed;
+	width: 90%;
+	margin: 10px auto;
+	border-collapse: collapse;
+	border-top: 1px solid #999999;
+	border-bottom: 1px solid #999999;
+}
+
+caption {
+	padding: 1em;
+	font-style: italic;
+	caption-side: bottom;
+	letter-spacing: 1px;
+}
+
+tbody tr:nth-child(odd) {
+	background-color: #eeeeee;
+}
+
+th,
+td {
+	padding: 0.6em;
+	text-align: center;
+	cursor: default;
+}
+
+td button {
+	text-align: center;
+	margin: 0 auto;
+	padding: 8px 24px;
+}
+
+button:hover {
+	cursor: pointer;
+}
+
+.hidden {
+	display: none;
+}
+
+footer {
+	font-size: 16px;
+	position: absolute;
+	text-align: center;
+	width: 100%;
+	padding: 16px;
+	bottom: 0;
+	border-top: 1px solid black;
 }

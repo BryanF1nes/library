@@ -9,25 +9,52 @@
 </head>
 
 <body>
+	<nav>
+		<button>Add Book</button>
+	</nav>
 	<h1>The Library</h1>
 	<table>
-		<caption>Books added to your library.</caption>
+		<caption>Total Books: 0</caption>
+		<thead>
+			<tr>
+				<th scope="col">Title</th>
+				<th scope="col">Author</th>
+				<th scope="col">Pages</th>
+				<th scope="col">Read</th>
+				<th scope="col">Remove</th>
+			</tr>
+		</thead>
+		<tbody></tbody>
 	</table>
-	<div class="container">
-		<form action="" method="GET">
-			<label for="title">Title</label>
-			<input type="text" name="title">
-			<label for="author">Author</label>
-			<input type="text" name="author">
-			<label for="pages">Pages</label>
-			<input type="number" name="pages">
-			<label for="read">Read</label>
-			<input type="checkbox" name="read">
-			<button type="submit">Submit</button>
-		</form>
+
+	<footer>
+		<p>&copy; Bryan Fines | <a href="#" target="_blank">Github</a></p>
+	</footer>
+	<div class="screen-container hidden">
+		<div class="modal container">
+			<button class="close">x</button>
+			<form action="" method="GET">
+				<div class="form-container">
+					<label for="title">Title</label>
+					<input type="text" name="title">
+				</div>
+				<div class="form-container">
+					<label for="author">Author</label>
+					<input type="text" name="author">
+				</div>
+				<div class="form-container">
+					<label for="pages">Pages</label>
+					<input type="number" name="pages">
+				</div>
+				<div class="form-container">
+					<label for="read">Read</label>
+					<input type="checkbox" name="read">
+				</div>
+				<button type="submit">Submit</button>
+			</form>
+		</div>
 	</div>
 
-	<div class="book-container"></div>
 	<script src="./index.js"></script>
 </body>
 

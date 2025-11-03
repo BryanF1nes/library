@@ -1,5 +1,7 @@
 const form = document.querySelector('form');
 const bookContainer = document.querySelector(".book-container");
+const closeModal = document.querySelector('.close');
+const addBook = document.querySelector('button');
 
 const myLibrary = [];
 
@@ -11,6 +13,14 @@ function Book(title, author, pages, read) {
 	this.read = read;
 };
 
+function removeBookFromLibrary(id) {
+	const index = myLibrary.findIndex((book) => book.id === id);
+	if (index !== -1) {
+		myLibrary.splice(index, 1);
+		generateTable();
+	}
+};
+
 function addBookToLibrary(title, author, pages, read) {
 	const book = new Book(title, author, pages, read);
 	myLibrary.push(book);
@@ -19,30 +29,57 @@ function addBookToLibrary(title, author, pages, read) {
 	return message;
 };
 
-function generateTableHead() {
-	const headings = ['Title', 'Author', 'Pages', 'Read'];
+function generateTableBody(arr) {
+	const tbody = document.querySelector('tbody');
 	const caption = document.querySelector('caption');
-	const thead = document.createElement('thead');
-	const tr = document.createElement('tr');
+	tbody.innerHTML = ``;
 
-	headings.map((heading) => {
-		const th = document.createElement('th');
-		th.setAttribute('scope', 'col');
+	caption.textContent = `Total Books: ${myLibrary.length}`;
 
-		th.textContent = heading;
+	arr.forEach((book) => {
+		const tr = document.createElement('tr');
+		tr.setAttribute('id', book.id);
 
-		tr.appendChild(th);
+		const titleEl = document.createElement('td');
+		titleEl.textContent = book.title;
+
+		const authorEl = document.createElement('td');
+		authorEl.textContent = book.author;
+
+		const pagesEl = document.createElement('td');
+		pagesEl.textContent = book.pages;
+
+		const readEl = document.createElement('td');
+		readEl.textContent = `${book.read ? 'Read' : 'Not Read'}`;
+		readEl.addEventListener('click', () => {
+			if (!book.read) {
+				book.read = "on"
+				return readEl.textContent = 'Read';
+			} else {
+				book.read = null;
+				return readEl.textContent = 'Not Read';
+			}
+		});
+
+		const removeEl = document.createElement('td');
+		const removeBtn = document.createElement('button');
+		removeBtn.textContent = 'remove';
+		removeEl.appendChild(removeBtn);
+
+		removeBtn.addEventListener('click', (e) => {
+			const rowId = e.target.parentNode.parentNode.id;
+			removeBookFromLibrary(rowId);
+		});
+
+		tr.append(titleEl, authorEl, pagesEl, readEl, removeEl);
+		tbody.appendChild(tr);
 	});
-
-	thead.appendChild(tr);
-	caption.after(thead);
-
-	return;
 };
 
-function generateTableBody(arr) {
-	const thead = document.querySelector('thead');
-	const tbody = document.createElement('tbody');
+function generateTable() {
+	generateTableBody(myLibrary);
+
+	return;
 };
 
 form.addEventListener("submit", (e) => {
@@ -55,4 +92,23 @@ form.addEventListener("submit", (e) => {
 	const read = formData.get("read");
 
 	console.log(addBookToLibrary(title, author, pages, read));
+	generateTable();
+
+	e.target.reset();
+
+	console.log(myLibrary);
+
+	const modal = document.querySelector('.screen-container');
+	modal.classList.add('hidden');
+});
+
+closeModal.addEventListener("click", () => {
+	const modal = document.querySelector('.screen-container');
+	console.log(modal);
+	modal.classList.add('hidden');
+});
+
+addBook.addEventListener("click", () => {
+	const modal = document.querySelector('.screen-container');
+	modal.classList.remove('hidden');
 });

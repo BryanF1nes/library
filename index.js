@@ -31,11 +31,18 @@ function removeBookFromLibrary(id) {
 };
 
 function addBookToLibrary(title, author, pages, read) {
+	const bookAdded = document.querySelector('.book-added');
 	const book = new Book(title, author, pages, read);
 	myLibrary.push(book);
 
+	bookAdded.classList.remove('hidden');
 	let message = `${book.title} was added to your library!`;
-	return message;
+	bookAdded.textContent = message;
+
+	setTimeout(() => {
+		bookAdded.classList.add('hidden');
+	}, 3000);
+
 };
 
 function generateTableBody(arr) {
@@ -72,7 +79,7 @@ function generateTableBody(arr) {
 
 		const removeEl = document.createElement('td');
 		const removeBtn = document.createElement('button');
-		removeBtn.textContent = 'remove';
+		removeBtn.textContent = 'Remove';
 		removeEl.appendChild(removeBtn);
 
 		removeBtn.addEventListener('click', (e) => {
@@ -100,12 +107,10 @@ form.addEventListener("submit", (e) => {
 	const pages = formData.get("pages");
 	const read = formData.get("read");
 
-	console.log(addBookToLibrary(title, author, pages, read));
+	addBookToLibrary(title, author, pages, read);
 	generateTable();
 
 	e.target.reset();
-
-	console.log(myLibrary);
 
 	const modal = document.querySelector('.screen-container');
 	modal.classList.add('hidden');
@@ -113,7 +118,6 @@ form.addEventListener("submit", (e) => {
 
 closeModal.addEventListener("click", () => {
 	const modal = document.querySelector('.screen-container');
-	console.log(modal);
 	modal.classList.add('hidden');
 });
 

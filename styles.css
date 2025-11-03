@@ -59,8 +59,8 @@ h1 {
 	border-radius: 50%;
 	font-size: 18px;
 	position: absolute;
-	top: 40px;
-	right: 50px;
+	top: 20px;
+	right: 30px;
 	border: 1px solid rgba(0, 0, 0, 0.2);
 	cursor: pointer;
 	color: white;
@@ -89,6 +89,7 @@ h1 {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
+	width: 100%;
 }
 
 label {
@@ -101,10 +102,12 @@ form {
 	align-items: center;
 	justify-content: center;
 	gap: 16px;
+	margin: 0;
+	width: 100%;
 }
 
 form button {
-	width: 100%;
+	width: 50%;
 	border: none;
 	padding: 12px 32px;
 	border-radius: 8px;
@@ -124,7 +127,22 @@ input {
 	padding: 8px 12px;
 	font-size: 16px;
 	border-radius: 8px;
+	width: 100%;
 	border: 1px solid black;
+}
+
+.checkbox {
+	display: flex;
+	gap: 8px;
+	width: 100%;
+	margin: 0;
+}
+
+
+input[type="checkbox"] {
+	height: 18px;
+	width: 18px;
+	margin: 0;
 }
 
 input:focus {
@@ -161,7 +179,16 @@ td {
 td button {
 	text-align: center;
 	margin: 0 auto;
-	padding: 8px 24px;
+	padding: 10px 24px;
+	font-size: 16px;
+	background-color: #2f27ce;
+	color: white;
+	border: none;
+	border-radius: 32px;
+}
+
+td button:hover {
+	background-color: #433bff;
 }
 
 button:hover {
@@ -180,4 +207,32 @@ footer {
 	padding: 16px;
 	bottom: 0;
 	border-top: 1px solid black;
+}
+
+.book-added {
+	position: absolute;
+	top: 20px;
+	left: 25%;
+	border-radius: 12px;
+	font-size: 16px;
+	font-weight: 500;
+	width: 50%;
+	text-align: center;
+	padding: 12px;
+	background-color: white;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-bottom: 8px solid limegreen;
+	animation: slideDown 0.5s ease forwards;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-40px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }

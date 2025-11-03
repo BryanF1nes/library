@@ -13,6 +13,15 @@ function Book(title, author, pages, read) {
 	this.read = read;
 };
 
+function checkTitleLength(word) {
+	let MAX_LENGTH = 12;
+	if (word.length > MAX_LENGTH) {
+		return word.substring(0, MAX_LENGTH - 3) + '...';
+	} else {
+		return word;
+	}
+};
+
 function removeBookFromLibrary(id) {
 	const index = myLibrary.findIndex((book) => book.id === id);
 	if (index !== -1) {
@@ -41,7 +50,7 @@ function generateTableBody(arr) {
 		tr.setAttribute('id', book.id);
 
 		const titleEl = document.createElement('td');
-		titleEl.textContent = book.title;
+		titleEl.textContent = checkTitleLength(book.title);
 
 		const authorEl = document.createElement('td');
 		authorEl.textContent = book.author;
